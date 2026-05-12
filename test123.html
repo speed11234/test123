@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 碎片化資料蒐集與分類趨勢報告</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Config for Theme -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        stone: {
+                            50: '#F9F8F6',
+                            100: '#F3F0EB',
+                            200: '#E5E0D8',
+                            300: '#D5CFC4',
+                            800: '#4A4640',
+                            900: '#332F2A',
+                        },
+                        accent: {
+                            teal: '#3B7A75',
+                            orange: '#C86B40',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Essential Chart Container Styles as per requirements */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px; /* Base height */
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        
+        /* Custom scrollbar for aesthetic integration */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F9F8F6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D5CFC4;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4A4640;
+        }
+
+        .tab-active {
+            border-bottom: 2px solid #C86B40;
+            color: #C86B40;
+            font-weight: 700;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 font-sans antialiased">
+
+<!-- Chosen Palette: Warm Neutrals with Teal and Orange accents (Stone 50/800, Teal 700, Orange 600 equivalent) -->
+<!-- Application Structure Plan: The SPA is structured as a linear narrative dashboard. 
+     1. Hero: Sets the context (2026 paradigm shift).
+     2. Trend Evolution (Line Chart): Shows the "why" - data volume up, manual organization down.
+     3. Modality Grid (Interactive Cards): Shows "how" data is collected via multi-modal inputs.
+     4. AI Classification (Doughnut Chart & Text): Explains the "what happens next" - semantic vectorization over folders.
+     5. User Personas (Tabs): Connects concepts to real-world use cases. 
+     This structure takes the user from the macro problem to specific technological solutions, ending with practical applications. -->
+<!-- Visualization & Content Choices: 
+     - Evolution Trend -> Goal: Compare -> Line Chart (Chart.js) -> Shows diverging trends of data consumption vs manual effort.
+     - Modalities -> Goal: Inform/Organize -> CSS Grid Cards with hover state -> Allows exploration of different input types without clutter. No SVG used, using Unicode/HTML.
+     - Classification Breakdown -> Goal: Compare Proportions -> Doughnut Chart (Chart.js) -> Clearly illustrates the dominance of AI search over folder structures.
+     - Personas -> Goal: Inform -> Interactive Tabs (Vanilla JS) -> Keeps UI clean while providing deep dives into specific user behaviors.
+     - CONFIRMING: NO SVG/Mermaid used. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- Navigation / Header -->
+    <nav class="fixed top-0 w-full bg-stone-50/90 backdrop-blur-md z-50 border-b border-stone-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <span class="text-2xl">🧠</span>
+                    <span class="font-bold text-xl tracking-tight text-stone-900">NextGen Intellect 2026</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#evolution" class="text-stone-600 hover:text-accent-orange transition-colors">演變趨勢</a>
+                    <a href="#collection" class="text-stone-600 hover:text-accent-orange transition-colors">蒐集模式</a>
+                    <a href="#classification" class="text-stone-600 hover:text-accent-orange transition-colors">AI 分類</a>
+                    <a href="#personas" class="text-stone-600 hover:text-accent-orange transition-colors">用戶畫像</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto text-center">
+        <div class="inline-block px-3 py-1 mb-6 rounded-full bg-stone-200 text-stone-800 text-sm font-medium tracking-wide">
+            2026 年度洞察報告
+        </div>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-stone-900 mb-6 leading-tight">
+            告別資料夾：<br>
+            <span class="text-accent-teal">2026 碎片化知識管理的典範轉移</span>
+        </h1>
+        <p class="text-lg md:text-xl text-stone-600 max-w-3xl mx-auto leading-relaxed mb-10">
+            在資訊超載的 2026 年，傳統的「書籤」與「資料夾」已不敷使用。用戶不再手動整理資料，而是依賴多模態捕捉與 AI 語意運算，建立自動生長的「第二大腦」。本報告將帶您探索當前最前沿的資訊蒐集與分類行為。
+        </p>
+        <button onclick="document.getElementById('evolution').scrollIntoView()" class="bg-stone-900 text-stone-50 px-8 py-3 rounded-lg hover:bg-accent-orange transition-colors duration-300 font-medium text-lg shadow-lg hover:shadow-xl">
+            探索趨勢數據 ↓
+        </button>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 space-y-32">
+
+        <!-- Section 1: Evolution -->
+        <section id="evolution" class="scroll-mt-24">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-stone-900 mb-4">資訊焦慮的終結：從手動到自動</h2>
+                <p class="text-stone-600 max-w-2xl mx-auto">
+                    此區塊展示了過去五年來，人類消費的資訊量與花費在整理資訊上的時間呈現黃金交叉。AI 的介入讓「整理」這個動作逐漸消失。
+                </p>
+            </div>
+            
+            <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-stone-100 flex flex-col md:flex-row gap-8 items-center">
+                <div class="w-full md:w-1/3 space-y-4">
+                    <div class="p-4 bg-stone-50 rounded-xl border-l-4 border-accent-orange">
+                        <h3 class="font-bold text-xl mb-2">手動整理時間下降 85%</h3>
+                        <p class="text-sm text-stone-600">相比 2022 年，2026 年的活躍網路用戶每週花費在歸檔、標籤化的時間從 2 小時銳減至 15 分鐘以內。</p>
+                    </div>
+                    <div class="p-4 bg-stone-50 rounded-xl border-l-4 border-accent-teal">
+                        <h3 class="font-bold text-xl mb-2">碎片資訊處理量激增</h3>
+                        <p class="text-sm text-stone-600">透過穿戴設備與隨身 AI，每人每日捕捉的碎片化資訊（語音、截圖、靈感）數量成長了 300%。</p>
+                    </div>
+                </div>
+                <div class="w-full md:w-2/3">
+                    <!-- Chart Container 1 -->
+                    <div class="chart-container max-w-3xl">
+                        <canvas id="evolutionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Collection Modalities -->
+        <section id="collection" class="scroll-mt-24">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-stone-900 mb-4">「無阻力」蒐集：多模態感知的普及</h2>
+                <p class="text-stone-600 max-w-2xl mx-auto">
+                    2026 年，打字記錄已成為次要手段。用戶透過各種環境感測與智慧設備，實現「所見即所得、所思即所記」的無阻力資料蒐集。請點擊或懸停下方卡片了解詳情。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="group bg-white p-6 rounded-2xl shadow-sm border border-stone-100 hover:shadow-md transition-all duration-300 hover:-translate-y-1 cursor-default relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-16 h-16 bg-stone-50 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-150 group-hover:bg-accent-orange/10"></div>
+                    <div class="text-4xl mb-4 relative z-10">🎙️</div>
+                    <h3 class="text-xl font-bold mb-2 text-stone-900 relative z-10">背景語音轉譯</h3>
+                    <p class="text-stone-600 text-sm mb-4 relative z-10">配戴式設備實時捕捉靈感對話，自動過濾雜音並提取核心概念。</p>
+                    <div class="h-1 w-0 bg-accent-orange group-hover:w-full transition-all duration-300"></div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="group bg-white p-6 rounded-2xl shadow-sm border border-stone-100 hover:shadow-md transition-all duration-300 hover:-translate-y-1 cursor-default relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-16 h-16 bg-stone-50 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-150 group-hover:bg-accent-teal/10"></div>
+                    <div class="text-4xl mb-4 relative z-10">👁️</div>
+                    <h3 class="text-xl font-bold mb-2 text-stone-900 relative z-10">AR 視覺書籤</h3>
+                    <p class="text-stone-600 text-sm mb-4 relative z-10">透過智慧眼鏡，看到有價值的實體資訊或畫面，眨眼即可截圖並OCR提取文字。</p>
+                    <div class="h-1 w-0 bg-accent-teal group-hover:w-full transition-all duration-300"></div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="group bg-white p-6 rounded-2xl shadow-sm border border-stone-100 hover:shadow-md transition-all duration-300 hover:-translate-y-1 cursor-default relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-16 h-16 bg-stone-50 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-150 group-hover:bg-stone-800/10"></div>
+                    <div class="text-4xl mb-4 relative z-10">🤖</div>
+                    <h3 class="text-xl font-bold mb-2 text-stone-900 relative z-10">AI 代理爬蟲</h3>
+                    <p class="text-stone-600 text-sm mb-4 relative z-10">設定關注主題後，個人 AI 代理在後台自動閱讀長文、觀看影片，並萃取精華片段。</p>
+                    <div class="h-1 w-0 bg-stone-800 group-hover:w-full transition-all duration-300"></div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="group bg-white p-6 rounded-2xl shadow-sm border border-stone-100 hover:shadow-md transition-all duration-300 hover:-translate-y-1 cursor-default relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-16 h-16 bg-stone-50 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-150 group-hover:bg-accent-orange/10"></div>
+                    <div class="text-4xl mb-4 relative z-10">🔗</div>
+                    <h3 class="text-xl font-bold mb-2 text-stone-900 relative z-10">跨設備流轉</h3>
+                    <p class="text-stone-600 text-sm mb-4 relative z-10">打破 App 孤島，任何複製的文字、圖片，自動進入統一的「大腦收件匣」。</p>
+                    <div class="h-1 w-0 bg-accent-orange group-hover:w-full transition-all duration-300"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: AI Classification -->
+        <section id="classification" class="scroll-mt-24">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-stone-900 mb-4">建立分類的終結：向量資料庫與動態關聯</h2>
+                <p class="text-stone-600 max-w-2xl mx-auto">
+                    我們不再建立樹狀資料夾（Folder）。2026 年的核心是「向量化（Vectorization）」。資料存入時自動被打上多維度語意標籤，檢索時依靠對話與上下文提取。
+                </p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-12 items-center bg-stone-900 rounded-3xl p-8 md:p-12 text-stone-50">
+                <div class="w-full lg:w-1/2">
+                    <!-- Chart Container 2 -->
+                    <div class="chart-container max-w-md mx-auto">
+                        <canvas id="classificationChart"></canvas>
+                    </div>
+                </div>
+                <div class="w-full lg:w-1/2 space-y-6">
+                    <h3 class="text-2xl font-bold text-accent-orange mb-4">2026 用戶知識檢索依賴度</h3>
+                    
+                    <div class="space-y-4">
+                        <div class="border-b border-stone-700 pb-4">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="font-medium text-lg flex items-center gap-2"><span class="text-xl">🔍</span> 語意問答搜索 (Semantic QA)</span>
+                                <span class="text-accent-teal font-bold">55%</span>
+                            </div>
+                            <p class="text-stone-400 text-sm">直接向 AI 提問：「我上週看到關於量子計算在生技應用的筆記在哪？」，AI 直接統整回答並附上來源碎片。</p>
+                        </div>
+                        
+                        <div class="border-b border-stone-700 pb-4">
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="font-medium text-lg flex items-center gap-2"><span class="text-xl">🕸️</span> 動態知識圖譜 (Knowledge Graph)</span>
+                                <span class="text-accent-orange font-bold">30%</span>
+                            </div>
+                            <p class="text-stone-400 text-sm">系統自動尋找碎片間的關聯，視覺化呈現。點擊一個節點，相關的靈感會自動浮現。</p>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between items-center mb-1">
+                                <span class="font-medium text-lg flex items-center gap-2"><span class="text-xl">📁</span> 傳統資料夾/標籤 (Folders/Tags)</span>
+                                <span class="text-stone-400 font-bold">15%</span>
+                            </div>
+                            <p class="text-stone-400 text-sm">僅剩下少數需要嚴格合規或特定專案交付的文件，仍保留傳統層級結構。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: User Personas -->
+        <section id="personas" class="scroll-mt-24">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-stone-900 mb-4">不同族群的 2026 工作流</h2>
+                <p class="text-stone-600 max-w-2xl mx-auto">
+                    點擊下方不同角色，了解他們如何運用這些新技術來應對日常的資訊處理需求。
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-sm border border-stone-100 overflow-hidden">
+                <!-- Tab Headers -->
+                <div class="flex border-b border-stone-200 overflow-x-auto">
+                    <button class="tab-btn flex-1 py-4 px-6 text-center font-medium text-stone-500 hover:text-stone-900 hover:bg-stone-50 transition-colors tab-active whitespace-nowrap" data-target="persona-creator">
+                        🎨 內容創作者
+                    </button>
+                    <button class="tab-btn flex-1 py-4 px-6 text-center font-medium text-stone-500 hover:text-stone-900 hover:bg-stone-50 transition-colors whitespace-nowrap" data-target="persona-researcher">
+                        🔬 學術研究員
+                    </button>
+                    <button class="tab-btn flex-1 py-4 px-6 text-center font-medium text-stone-500 hover:text-stone-900 hover:bg-stone-50 transition-colors whitespace-nowrap" data-target="persona-manager">
+                        📊 專案經理
+                    </button>
+                </div>
+
+                <!-- Tab Contents -->
+                <div class="p-8 md:p-12 min-h-[300px]">
+                    <!-- Content 1 -->
+                    <div id="persona-creator" class="tab-content fade-in block">
+                        <h3 class="text-2xl font-bold text-stone-900 mb-2">內容創作者：靈感捕手與重組器</h3>
+                        <p class="text-stone-500 mb-6">主要痛點：靈感轉瞬即逝，素材散落各處難以拼接成完整文章或影片。</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-stone-50 p-5 rounded-xl">
+                                <h4 class="font-bold text-accent-orange mb-2">蒐集方式</h4>
+                                <ul class="list-disc list-inside text-stone-700 space-y-1 text-sm">
+                                    <li>散步時的語音備忘錄（自動轉文字並潤飾）</li>
+                                    <li>社群媒體的一鍵摘錄（保留原圖與情緒描述）</li>
+                                    <li>Podcast 片段的語意截取</li>
+                                </ul>
+                            </div>
+                            <div class="bg-stone-50 p-5 rounded-xl">
+                                <h4 class="font-bold text-accent-teal mb-2">分類與輸出</h4>
+                                <ul class="list-disc list-inside text-stone-700 space-y-1 text-sm">
+                                    <li>完全不分類。依賴 AI 依照「情緒」、「視覺風格」、「潛在主題」自動生成靈感看板。</li>
+                                    <li>寫作時，只需輸入「幫我統整上週關於極簡主義的靈感」，AI 立即給出大綱與素材組合。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Content 2 -->
+                    <div id="persona-researcher" class="tab-content hidden fade-in">
+                        <h3 class="text-2xl font-bold text-stone-900 mb-2">學術研究員：自動化文獻矩陣</h3>
+                        <p class="text-stone-500 mb-6">主要痛點：大量論文閱讀耗時，尋找跨文獻的觀點衝突或佐證困難。</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-stone-50 p-5 rounded-xl">
+                                <h4 class="font-bold text-accent-orange mb-2">蒐集方式</h4>
+                                <ul class="list-disc list-inside text-stone-700 space-y-1 text-sm">
+                                    <li>AI 學術代理人自動監控期刊，將摘要與核心數據提取至資料庫。</li>
+                                    <li>閱讀 PDF 時的眼動追蹤與高亮，自動提取筆記。</li>
+                                </ul>
+                            </div>
+                            <div class="bg-stone-50 p-5 rounded-xl">
+                                <h4 class="font-bold text-accent-teal mb-2">分類與輸出</h4>
+                                <ul class="list-disc list-inside text-stone-700 space-y-1 text-sm">
+                                    <li>AI 自動建立文獻對比矩陣，辨識出不同研究間的變數差異。</li>
+                                    <li>透過知識圖譜檢視「空白研究領域」。搜索時使用複雜的布林與語意混合查詢。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Content 3 -->
+                    <div id="persona-manager" class="tab-content hidden fade-in">
+                        <h3 class="text-2xl font-bold text-stone-900 mb-2">專案經理：會議與決策的降噪器</h3>
+                        <p class="text-stone-500 mb-6">主要痛點：會議記錄繁雜，各部門訊息異步，難以追蹤決策脈絡。</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-stone-50 p-5 rounded-xl">
+                                <h4 class="font-bold text-accent-orange mb-2">蒐集方式</h4>
+                                <ul class="list-disc list-inside text-stone-700 space-y-1 text-sm">
+                                    <li>跨平台通訊軟體（Slack/Teams等）的自動精華提取。</li>
+                                    <li>線上會議的全景錄影與語者分離記錄。</li>
+                                </ul>
+                            </div>
+                            <div class="bg-stone-50 p-5 rounded-xl">
+                                <h4 class="font-bold text-accent-teal mb-2">分類與輸出</h4>
+                                <ul class="list-disc list-inside text-stone-700 space-y-1 text-sm">
+                                    <li>基於時間線與專案代號的自動歸檔。</li>
+                                    <li>提供「決策回溯」功能，詢問 AI「為何當時決定更換供應商？」，AI 抓取對話紀錄、會議摘要與郵件進行解答。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-stone-200 py-8 border-t border-stone-300 text-center">
+        <p class="text-stone-600 text-sm">© 2026 NextGen Intellect Research. 此為趨勢模擬展示。</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Chart.js Configuration & Initialization ---
+            
+            // 1. Evolution Line Chart
+            const ctxEvolution = document.getElementById('evolutionChart').getContext('2d');
+            const evolutionChart = new Chart(ctxEvolution, {
+                type: 'line',
+                data: {
+                    labels: ['2020', '2021', '2022', '2023', '2024', '2025', '2026'],
+                    datasets: [
+                        {
+                            label: '個人數據處理量 (TB)',
+                            data: [1.2, 1.8, 2.5, 4.0, 7.5, 12.0, 18.5],
+                            borderColor: '#3B7A75', // accent-teal
+                            backgroundColor: 'rgba(59, 122, 117, 0.1)',
+                            borderWidth: 3,
+                            tension: 0.4,
+                            fill: true,
+                            yAxisID: 'y'
+                        },
+                        {
+                            label: '每週手動整理耗時 (小時)',
+                            data: [3.5, 3.2, 2.8, 2.0, 1.2, 0.5, 0.2],
+                            borderColor: '#C86B40', // accent-orange
+                            backgroundColor: 'transparent',
+                            borderWidth: 3,
+                            borderDash: [5, 5],
+                            tension: 0.4,
+                            yAxisID: 'y1'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false, // CRITICAL for chart-container compatibility
+                    interaction: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                font: { family: "'Noto Sans TC', sans-serif" },
+                                color: '#4A4640'
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(51, 47, 42, 0.9)',
+                            titleFont: { family: "'Noto Sans TC', sans-serif", size: 14 },
+                            bodyFont: { family: "'Noto Sans TC', sans-serif", size: 13 },
+                            padding: 12,
+                            cornerRadius: 8,
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#4A4640', font: { family: "'Noto Sans TC', sans-serif" } }
+                        },
+                        y: {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
+                            title: { display: true, text: '數據量 (TB)', color: '#3B7A75' },
+                            grid: { color: '#E5E0D8' },
+                            ticks: { color: '#4A4640' }
+                        },
+                        y1: {
+                            type: 'linear',
+                            display: true,
+                            position: 'right',
+                            title: { display: true, text: '耗時 (小時)', color: '#C86B40' },
+                            grid: { drawOnChartArea: false },
+                            ticks: { color: '#4A4640' }
+                        }
+                    }
+                }
+            });
+
+            // 2. Classification Doughnut Chart
+            const ctxClassification = document.getElementById('classificationChart').getContext('2d');
+            const classificationChart = new Chart(ctxClassification, {
+                type: 'doughnut',
+                data: {
+                    labels: ['語意問答搜索', '動態知識圖譜', '傳統資料夾/標籤'],
+                    datasets: [{
+                        data: [55, 30, 15],
+                        backgroundColor: [
+                            '#3B7A75', // teal
+                            '#C86B40', // orange
+                            '#4A4640'  // stone-800
+                        ],
+                        borderWidth: 0,
+                        hoverOffset: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false, // CRITICAL
+                    cutout: '70%',
+                    plugins: {
+                        legend: {
+                            display: false // Using custom HTML legend next to it
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(249, 248, 246, 0.9)', // light bg for dark theme area
+                            titleColor: '#332F2A',
+                            bodyColor: '#332F2A',
+                            titleFont: { family: "'Noto Sans TC', sans-serif", size: 14 },
+                            bodyFont: { family: "'Noto Sans TC', sans-serif", size: 14, weight: 'bold' },
+                            borderColor: '#D5CFC4',
+                            borderWidth: 1,
+                            padding: 12,
+                            callbacks: {
+                                label: function(context) {
+                                    return ' ' + context.label + ': ' + context.parsed + '%';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // --- Tab Navigation Logic (Personas) ---
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Remove active state from all buttons
+                    tabBtns.forEach(b => {
+                        b.classList.remove('tab-active');
+                        b.classList.add('text-stone-500');
+                        b.classList.remove('text-stone-900');
+                    });
+                    
+                    // Hide all contents
+                    tabContents.forEach(c => {
+                        c.classList.add('hidden');
+                        c.classList.remove('block');
+                    });
+
+                    // Add active state to clicked button
+                    btn.classList.add('tab-active');
+                    btn.classList.remove('text-stone-500');
+                    btn.classList.add('text-stone-900');
+
+                    // Show corresponding content
+                    const targetId = btn.getAttribute('data-target');
+                    const targetContent = document.getElementById(targetId);
+                    if(targetContent) {
+                        targetContent.classList.remove('hidden');
+                        targetContent.classList.add('block');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
